@@ -1,10 +1,25 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-title>Pizzas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Logout</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+
+  <!-- USUARIO LOGUEADO -->
+  <ion-card>
+    <ion-card-content>
+      <strong>Usuario:</strong> {{ loggedUser }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" color="tertiary" (click)="checkProtected()">
+  Probar endpoint protegido
+</ion-button>
+
 
   <!-- FORMULARIO NUEVA PIZZA -->
   <ion-card>

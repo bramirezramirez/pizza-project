@@ -1,49 +1,42 @@
 const express = require('express');
 const cors = require('cors');
-const { Sequelize, DataTypes } = require('sequelize');
-const dbConfig = require('./db.config');
-
+const { sequelize, Pizza, User } = require('./models'); // Importo los modelos Pizza y User desde su ruta y sequelize
 const app = express();
-app.use(cors());
+
+app.use(cors()); // Los CORS para recibir JSON en las peticiones
 app.use(express.json());
 
-// Conexión a MySQL
-const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
-  host: dbConfig.HOST,
-  dialect: dbConfig.dialect,
-  pool: dbConfig.pool
-});
+// Aquí la conexión y sincronización con la base de datos
+(async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Conexión correcta a MySQL');
 
-// Modelo Pizza
-const Pizza = sequelize.define('Pizza', {
-  name: DataTypes.STRING,
-  size: DataTypes.STRING,
-  price: DataTypes.FLOAT
-});
+    await sequelize.sync({ alter: true });
+    console.log('Tablas sincronizadas (Pizza y User)');
+  } catch (err) {
+    console.error('Error conectando o sincronizando:', err);
+  }
+})();
 
-// Conexión y sincronización
-sequelize.authenticate()
-  .then(() => console.log('Conexión correcta a MySQL'))
-  .catch(err => console.error('No se pudo conectar:', err));
+// Las rutas de autenticación, que las montamos todas ya bajo /auth
+const authRoutes = require('./routes/auth.routes');
+app.use('/auth', authRoutes); 
 
-sequelize.sync()
-  .then(() => console.log('Tablas sincronizadas'));
-
-// RUTAS CRUD
-
-// GET todas las pizzas
+// CRUD de Pizzas
+// Lista de Pizzas
 app.get('/pizzas', async (req, res) => {
   const pizzas = await Pizza.findAll();
   res.json(pizzas);
 });
 
-// POST nueva pizza
+// Crear Pizza
 app.post('/pizzas', async (req, res) => {
   const pizza = await Pizza.create(req.body);
   res.status(201).json(pizza);
 });
 
-// PUT actualizar pizza
+// Modificar Pizza
 app.put('/pizzas/:id', async (req, res) => {
   try {
     const [updated] = await Pizza.update(req.body, { where: { id: req.params.id } });
@@ -58,7 +51,7 @@ app.put('/pizzas/:id', async (req, res) => {
   }
 });
 
-// DELETE eliminar pizza
+// Borrar Pizza
 app.delete('/pizzas/:id', async (req, res) => {
   try {
     const deleted = await Pizza.destroy({ where: { id: req.params.id } });
@@ -69,5 +62,6 @@ app.delete('/pizzas/:id', async (req, res) => {
   }
 });
 
-// PUERTO
-app.listen(8080, () => console.log('Servidor corriendo en http://localhost:8080'));
+// Aquí inicio el server en el puerto 8080
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => console.log(`Servidor corriendo en http://localhost:${PORT}`));

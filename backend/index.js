@@ -1,9 +1,11 @@
+
+// Se carga express, Sequeliza para la base de datos y su configuración
 const express = require("express");
 const { Sequelize, DataTypes } = require("sequelize");
 const dbConfig = require("./db.config.js");
 const app = express();
 
-// parse requests
+// Aquí para el Middleware para parsear JSON y formulario
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -33,12 +35,12 @@ const Pizza = require("./models/Pizza")(sequelize, DataTypes);
 // Pasar la instancia de Pizza a las rutas
 require("./routes/pizza.routes")(app, Pizza);
 
-// simple route
+// Para saber que el backend está corriendo y nos envía un mensajito
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to pizza application." });
 });
 
-// set port, listen for requests
+// Arrancamos el server
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);

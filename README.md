@@ -14,6 +14,13 @@
 Aplicación desarrollada para la **Asignatura de PGL de 3º de DAM** que permite gestionar un listado de pizzas con operaciones CRUD completas (Crear, Leer, Actualizar y Eliminar).  
 Está construida con **Ionic + Angular** en el frontend y **Node.js + Express + Sequelize + MySQL** en el backend.
 
+Además, implementa **autenticación de usuarios con JWT**:
+- Registro y login de usuarios.
+- Token persistente en localStorage.
+- Rutas protegidas accesibles solo si se está logueado.
+- HomePage muestra el usuario actual logueado.
+- Logout que limpia el token y devuelve al login.
+
 ---
 
 ## 🚀 Tecnologías utilizadas
@@ -23,18 +30,19 @@ Está construida con **Ionic + Angular** en el frontend y **Node.js + Express + 
 | **Frontend** | Ionic 7 + Angular |
 | **Backend**  | Node.js + Express + Sequelize |
 | **Base de datos** | MySQL |
-| **Otros** | CORS, HttpClient (Angular), FormsModule |
+| **Otros** | CORS, HttpClient (Angular), FormsModule, bcrypt, JWT |
 
 ---
 
 ## ⚙️ Instalación y ejecución
 
-### 
-```bash
+### bash
 
 1️⃣ Clonar el repositorio
+```
 git clone https://github.com/bramirezramirez/pizza-project
 cd pizza-project
+```
 
 2️⃣ Backend
 bash
@@ -57,6 +65,12 @@ La aplicación abrirá automáticamente el navegador en: http://localhost:8100
 ✅ Agregar pizza (POST) — Formulario para añadir nuevas pizzas (name, size, price).
 ✅ Editar pizza (PUT) — Modal con formulario editable para actualizar pizzas existentes.
 ✅ Eliminar pizza (DELETE) — Botón con confirmación antes de eliminar la pizza seleccionada.
+✅ Autenticación con JWT
+✅ Registro de usuario
+✅ Login con token persistente
+✅ Mostrar usuario logueado en HomePage
+✅ Rutas protegidas en backend (Bearer token)
+✅ Logout que limpia token y redirige a login
 
 🗂️ Estructura del proyecto
 bash
@@ -65,6 +79,10 @@ PIZZA-PROJECT/
 ├─ backend/
 │  ├─ server.js          # Servidor Express con CRUD completo
 │  ├─ db.config.js       # Configuración de MySQL (no incluido en el repo)
+|  ├─ models/
+|  ├─ controllers/
+|  ├─ routes/
+|  ├─ middleware/
 │  └─ node_modules/
 ├─ frontend/
 │  ├─ src/app/
@@ -72,9 +90,14 @@ PIZZA-PROJECT/
 │  │   │   ├─ home.page.ts
 │  │   │   ├─ home.page.html
 │  │   │   └─ home.page.scss
-│  │   └─ pizza.service.ts
+│  │   ├─ login/
+|  |   ├─ register/
+|  |   ├─ protected/
+|  |   ├─ services/
+|  |   └─ pizza.service.ts
 │  └─ node_modules/
 └─ README.md
+
 🎨 Interfaz de usuario (UI/UX)
 🍕 Lista de pizzas en tarjetas (ion-card)
 
@@ -85,6 +108,8 @@ PIZZA-PROJECT/
 🗑️ Botones claros para eliminar y ✏️ editar
 
 📱 Diseño responsivo y limpio
+
+🔐 Login y logout funcionales con JWT
 
 🧪 Colección Postman
 Colección de pruebas para verificar el funcionamiento de los endpoints:

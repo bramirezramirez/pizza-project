@@ -3,27 +3,48 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule, AlertController } from '@ionic/angular';
 import { PizzaService, Pizza } from '../pizza.service';
+import { Router, RouterModule } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, RouterModule]
 })
 export class HomePage implements OnInit {
   pizzas: Pizza[] = [];
   newPizza: Pizza = { name: '', size: '', price: 0 };
   editingPizza: Pizza | null = null;
 
+  loggedUser: string = '';  // <-- añadido
+
   constructor(
     private pizzaService: PizzaService,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private authService: AuthService,
+    private router: Router
   ) {}
 
   ngOnInit() {
+    this.loggedUser = this.authService.getLoggedUser() || ''; // <-- obtiene usuario
     this.loadPizzas();
   }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+
+  checkProtected() {
+  this.authService.getProtected().subscribe({
+    next: (res) => alert('✅ ' + res.message),
+    error: (err) => alert('❌ No autorizado: ' + (err.error?.message || err.message))
+  });
+}
+
+
 
   loadPizzas() {
     this.pizzaService.getPizzas().subscribe({
